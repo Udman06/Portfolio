@@ -1,0 +1,23 @@
+---
+title: "Count ad rights by days live, not calendar days"
+date: 2026-12-12
+context: "Brands pause and relaunch ads, so counting from the first start date overstated how much of a licence was used."
+decision: "Store each ad's live stretches and count the distinct days covered by any of them."
+alternatives:
+  - option: "Count calendar days from the first start"
+    pros:
+      - "Needs only one date"
+    cons:
+      - "Charges brands for days nothing ran"
+  - option: "Add up the live days of every ad"
+    pros:
+      - "Simple arithmetic"
+    cons:
+      - "Counts a day twice when two ads overlap"
+reasoning: "Rights are used when the video is in front of people. Meta keeps no pause history, so the app records it on every check. If a relaunch is noticed late, the count assumes it began right after the last check: it can overstate rights used, but never hide an overrun."
+tags:
+  - "domain-logic"
+  - "data"
+relatedProjects:
+  - "closer-ad-library"
+---

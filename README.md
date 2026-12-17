@@ -3,7 +3,7 @@
 [![Built with Astro](https://astro.badg.es/v2/built-with-astro/tiny.svg)](https://astro.build)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Personal portfolio site for **Udayan Mishra**, frontend engineer (Delhi, India — working from Noida). The site is built with **[Case](https://github.com/erlandv/case)**, an Astro theme that treats work as case studies: problem, constraints, decisions, and verified outcomes—not screenshot grids.
+Personal portfolio site for **Udayan Mishra**, Software Engineer at Closer Venture (Delhi, India). The site is built with **[Case](https://github.com/erlandv/case)**, an Astro theme that treats work as case studies: problem, constraints, decisions, and verified outcomes—not screenshot grids.
 
 **Contact:** [udayanmishra354@gmail.com](mailto:udayanmishra354@gmail.com) · [GitHub](https://github.com/Udman06) · [LinkedIn](https://www.linkedin.com/in/udayan-mishra)
 
@@ -36,9 +36,9 @@ Static site with light/dark theme. Layout and typography come from Case; copy an
 
 | Section | Purpose |
 |--------|---------|
-| **Projects** | Case studies (Admin v3, Spotlyt Marketing, Reelax Ads Web, Spotlyt apps, Reelax Brand v2) |
-| **Decisions** | Short ADR-style logs (session handling, legacy routes, video playback, channel connect) |
-| **Journey** | Timeline — Honest Digital, Reelax internship, B.Tech |
+| **Projects** | Case studies (Closer Ad Library, Admin v3, Spotlyt Marketing, Reelax Ads Web, Spotlyt apps, Reelax Brand v2) |
+| **Decisions** | Short ADR-style logs (usage rights, live ad checks, session handling, legacy routes, video playback, channel connect) |
+| **Journey** | Timeline: Honest Digital, B.Tech, Reelax, Closer Venture |
 | **Uses** | Stack and tools used in production work |
 | **Contact** | Email and social links |
 
@@ -52,13 +52,14 @@ Facts below are copied from [`docs/FACTS.md`](docs/FACTS.md). Do not publish new
 
 | Work | Role | Highlights |
 |------|------|------------|
+| **Closer Ad Library** | Software Engineer (existing codebase, ongoing) | Next.js 16, TypeScript, Firebase, Firestore · usage-rights counter, live ad check, tracked videos, ad code checker · 17 shared UI components · 6 test files |
 | **Reelax Admin v3** | Sole engineer | React 19, TanStack Start/Router/Query, Tailwind CSS 4, shadcn/ui · ~17k TS lines · 7 Vitest + 1 Playwright · Auth (roles), dashboard, discovery, orgs, payouts, KYC · many legacy routes still placeholders |
 | **Spotlyt Marketing** | Primary frontend | ~83% of current TypeScript, 48 commits · Lighthouse Performance **95+** · pipeline/proxy by teammates |
 | **Reelax Ads Web** | Major contributor | My Creators CRM: 21+ commits, 13 modules, 9 endpoints, ~4k-line helper (~91% mine) · Analytics refactor: 20 commits |
 | **Spotlyt customer app / Delivery** | Contributor | 43 and 18 commits respectively |
-| **Reelax Brand v2** | Contributor (in progress) | WhatsApp Embedded Signup (161-line module), Gmail OAuth, DTO mapping + tests, HTTPS local dev · chat sync & templates **not released** |
+| **Reelax Brand v2** | Major contributor (Oct to Nov 2026) | 218 of 489 commits · Competitor Analysis and Brand Insight reports, Collections, OTP auth, role-based access · WhatsApp Embedded Signup, Gmail OAuth |
 
-**Reelax internship (Bridgeness Technologies):** 15 Jun 2026 – 15 Oct 2026 · six production repos · 220+ commits · 30+ merged PRs.
+**Reelax internship (Bridgeness Technologies):** 15 Jun 2026 – 15 Oct 2026 · six production repos · 220+ commits · 30+ merged PRs. Full-time Junior Software Engineer from Oct to Nov 2026; 400+ commits in total.
 
 ---
 

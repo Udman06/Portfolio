@@ -15,4 +15,5 @@ FACTS: use only facts in docs/FACTS.md. Never invent metrics, dates, quotes, emp
 links or personal details. If a fact is missing, write a TODO and list it.
 OWNERSHIP: "sole engineer" and "built from setup" apply to Reelax Admin v3 only.
 Everywhere else use "contributed", "implemented", "major contributor" as stated in FACTS.
-CONFIDENTIAL: no screenshots, URLs, customer names or data from Reelax internal tools.
+CONFIDENTIAL: no screenshots, URLs, customer names or data from Reelax or Closer internal tools.
+Never describe security weaknesses, past or present, in an employer's product.

@@ -70,7 +70,7 @@ export const siteConfig = {
    * 
    * Default meta description for SEO and social sharing.
    */
-  description: getEnv('SITE_DESCRIPTION', 'Udayan Mishra is a Junior Software Engineer at Reelax, shipping production React, Next.js and TypeScript apps: internal consoles, high-performance marketing sites and creator-marketing workflows.'),
+  description: getEnv('SITE_DESCRIPTION', 'Udayan Mishra is a Software Engineer at Closer Venture, building React, Next.js and TypeScript products: ad rights tracking, internal consoles, high-performance marketing sites and creator-marketing workflows.'),
   
   /**
    * Author information
@@ -83,10 +83,10 @@ export const siteConfig = {
     name: getEnv('SITE_AUTHOR_NAME', 'Udayan Mishra'),
     
     /** Professional title or role */
-    title: getEnv('SITE_AUTHOR_TITLE', 'Junior Software Engineer'),
+    title: getEnv('SITE_AUTHOR_TITLE', 'Software Engineer'),
     
     /** Short biography or professional summary */
-    bio: getEnv('SITE_AUTHOR_BIO', 'Junior Software Engineer at Reelax. B.Tech in Computer Science, Manipal University Jaipur (2022 to 2026). Based in Delhi, working from Noida.'),
+    bio: getEnv('SITE_AUTHOR_BIO', 'Software Engineer at Closer Venture. B.Tech in Computer Science, Manipal University Jaipur (2022 to 2026). Based in Delhi, India.'),
     
     /** Contact email address */
     email: getEnv('SITE_AUTHOR_EMAIL', 'udayanmishra354@gmail.com'),

@@ -1,0 +1,63 @@
+---
+title: "Closer Ad Library"
+role: "Software Engineer"
+year: 2026
+outcomeSummary: "An internal tool that finds where a creator's video is running as an ad and counts the usage-rights days left. I built the rights counter, the live ad check and the tracker around them."
+overview: "Closer Ad Library takes a creator's video, matches it against a brand's ads and tracks how much of the licensed period has been used. I joined an existing codebase in December 2026 and work across the interface, the API routes and the rights logic, on Next.js 16, TypeScript, Firebase and Firestore."
+problem: "Brands license a creator's video for a set number of days, then pause and relaunch the ads. Counting calendar days says the rights ran out when they did not, and a missed ad means nobody knows the video is in use."
+constraints:
+  - "Meta keeps no history of when an ad was paused, only start and end dates"
+  - "One video can run in several ads at the same time"
+  - "Checking a brand's live ads takes time and costs requests"
+  - "An existing codebase and a video-matching service I did not write"
+approach: "Put the counting rules in one small, tested module that every screen reads from. Moved tracking to the server so confirmed matches are saved without anyone clicking. Then rebuilt the tracker on a shared set of components, so the number of days left is the first thing people see."
+keyDecisions:
+  - decision: "Count the days ads were live, not calendar days"
+    reasoning: "A paused ad uses no rights. Each ad stores its live stretches, and a day with three live ads still counts once"
+    alternatives:
+      - "Count from the first day an ad started"
+  - decision: "Check a brand's live ads before saying there is no match"
+    reasoning: "Saved ads can be out of date, so an early 'no ads found' could be wrong. The page shows progress until the answer is known"
+    alternatives:
+      - "Search saved ads only"
+  - decision: "Track confirmed matches on the server"
+    reasoning: "One owner for saving means each ad's details are fetched once, and nobody has to add a match by hand"
+    alternatives:
+      - "Save matches from the browser after each upload"
+techStack:
+  - "Next.js 16"
+  - "React 18"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "Firebase Auth and Firestore"
+  - "Google Cloud Storage and Cloud Run"
+impact:
+  metrics:
+    - label: "Shared UI components"
+      value: "17"
+    - label: "Test files added"
+      value: "6, covering rights, matching and sign-in rules"
+    - label: "Features built"
+      value: "Rights counter, live ad check, tracked videos, ad code checker"
+  qualitative: "The tracker shows how many licensed days each video has left, every tracked video can be searched and filtered, and an ad code can be checked against the reel it belongs to."
+learnings:
+  - "Decide what a day means before building the screen that counts it"
+  - "When a number can be wrong, choose which way. A missed relaunch can overcount rights used, but never undercount"
+  - "Slow checks need a visible state, or people read 'not yet' as 'no'"
+featured: true
+status: ongoing
+order: 1
+relatedDecisions:
+  - "count-ad-rights-by-days-live"
+  - "check-live-ads-before-no-match"
+---
+
+import RightsClock from '../../components/RightsClock.astro';
+
+The question that pulled me in sounded simple: how many days are left? The answer depends on whether a paused ad uses up rights. It should not.
+
+<RightsClock />
+
+Around the counter I built a tracked videos list and detail page with search, filters and sort, an ad code checker, sign-in limited to approved accounts, and the shared components they all use.
+
+Next time I would record live and paused periods from the first day. Ads saved before the counter existed have to rely on Meta's start and end dates, which say nothing about the pauses in between.

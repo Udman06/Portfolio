@@ -1,0 +1,23 @@
+---
+title: "Check live ads before saying no match"
+date: 2026-12-15
+context: "A video was compared with saved ads only, so a brand's newest ads could be missed."
+decision: "When nothing saved matches, fetch the brand's live ads and show progress until there is an answer."
+alternatives:
+  - option: "Search saved ads only"
+    pros:
+      - "Instant answer"
+    cons:
+      - "'No ads found' may be wrong"
+  - option: "Fetch live ads on every search"
+    pros:
+      - "Always current"
+    cons:
+      - "Slow and costly when a saved match already exists"
+reasoning: "Saved ads are checked first because that is fast and uses no extra requests. The live check runs only when needed, stops once a match is found, and reports a partial or failed check as exactly that, not as no match."
+tags:
+  - "api"
+  - "ux"
+relatedProjects:
+  - "closer-ad-library"
+---

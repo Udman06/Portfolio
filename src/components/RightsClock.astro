@@ -1,0 +1,132 @@
+---
+/**
+ * Worked example of how Closer Ad Library counts usage rights.
+ * Numbers are the rights test case in docs/FACTS.md, not client data.
+ */
+const licence = 30;
+const runs = [
+  { days: 10, live: true, label: '10 days live' },
+  { days: 20, live: false, label: '20 days paused' },
+  { days: 6, live: true, label: '6 days live' },
+];
+const calendar = runs.reduce((n, r) => n + r.days, 0);
+const live = runs.reduce((n, r) => n + (r.live ? r.days : 0), 0);
+---
+
+<figure class="rights-clock">
+  <figcaption>A {licence}-day licence, seen on day {calendar}</figcaption>
+
+  <div class="runs">
+    {runs.map((run) => (
+      <div class="run" style={`flex-grow: ${run.days}`}>
+        <div class="days" aria-hidden="true">
+          {Array.from({ length: run.days }, () => <span class:list={['day', { live: run.live }]} />)}
+        </div>
+        <span class="run-label">{run.label}</span>
+      </div>
+    ))}
+  </div>
+
+  <dl class="counts">
+    <div>
+      <dt>Counting calendar days</dt>
+      <dd>{calendar} used, {calendar - licence} days over</dd>
+    </div>
+    <div class="chosen">
+      <dt>Counting days live</dt>
+      <dd>{live} used, {licence - live} days left</dd>
+    </div>
+  </dl>
+</figure>
+
+<style>
+  .rights-clock {
+    margin: 0 0 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+
+  figcaption {
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+
+  .runs {
+    display: flex;
+    gap: 2px;
+  }
+
+  /* Width follows the number of days, so every day cell is the same size */
+  .run {
+    flex-basis: 0;
+    min-width: 0;
+  }
+
+  .days {
+    display: flex;
+    gap: 2px;
+  }
+
+  .day {
+    flex: 1;
+    height: 2.5rem;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px var(--color-text-muted);
+    opacity: 0.45;
+  }
+
+  .day.live {
+    background: var(--color-accent);
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  .run-label {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--color-text-secondary);
+  }
+
+  .counts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 1.5rem 0 0;
+  }
+
+  .counts dt {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+
+  .counts dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .counts .chosen dd {
+    color: var(--color-text);
+  }
+
+  @media (max-width: 768px) {
+    .rights-clock {
+      padding: 1rem;
+    }
+
+    .runs,
+    .days {
+      gap: 1px;
+    }
+
+    .counts {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

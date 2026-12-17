@@ -2,8 +2,8 @@
 title: "Reelax Brand v2"
 role: "Major contributor"
 year: 2026
-outcomeSummary: "Building the next-generation Reelax brand app: competitor and brand-insight reports, collections, OTP auth and role-based access. 133 of 268 commits on the development branch are mine."
-overview: "Reelax Brand v2 is the rebuilt app brands use to discover creators, track competitors and run outreach, on Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Zod. I am one of its main engineers and it is my current focus."
+outcomeSummary: "Built core parts of the next-generation Reelax brand app: competitor and brand-insight reports, collections, OTP auth and role-based access. 218 of its 489 commits are mine."
+overview: "Reelax Brand v2 is the rebuilt app brands use to discover creators, track competitors and run outreach, on Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Zod. I was one of its main engineers from October to November 2026."
 problem: "Brands needed competitor and brand-insight reports they could trust, creator lists they could organise and share, and a team model where each member sees only what their role allows. All of it had to sit on a new design system and on APIs that were still being built."
 constraints:
   - "Reports are generated asynchronously by the backend and can take a while"
@@ -40,10 +40,10 @@ techStack:
   - "Vitest"
 impact:
   metrics:
-    - label: "Commits on development"
-      value: "133 of 268 (Nov 2026)"
+    - label: "Commits"
+      value: "218 of 489"
     - label: "Features shipped"
-      value: "Competitor Analysis, Brand Insight, Collections, OTP auth, role-based access"
+      value: "Competitor Analysis, Brand Insight, Collections, organisation settings, OTP auth, role-based access"
     - label: "Integrations"
       value: "Gmail OAuth and WhatsApp Embedded Signup"
   qualitative: "Brands can generate, read and export competitor and brand-insight reports, organise creators into shareable collections, sign in with email codes and invite teammates whose access follows their role."
@@ -52,7 +52,7 @@ learnings:
   - "Mocks hide real API shapes, so map responses at the boundary"
   - "Shared molecules pay off the second time a feature looks like the first"
 featured: true
-status: ongoing
+status: completed
 order: 2
 links:
   - label: "getreelax.com"
@@ -61,13 +61,15 @@ relatedDecisions:
   - "dual-mode-channel-connection"
 ---
 
-Reelax Brand v2 is where I spend my days now. It is the rebuilt brand app, and I own large parts of it.
+Reelax Brand v2 is the rebuilt brand app, and I built large parts of it. My work ended when I left Reelax in November 2026; the team continues it.
 
 **Reports.** I built the Competitor Analysis and Brand Insight reports end to end on the frontend: a create form with a 1-year lookback and an Always On period picker, generation-status polling, credit-confirmed refreshes, market-positioning quadrant charts, influencer-overlap Venn diagrams, PDF download and CSV exports that fetch every page.
 
-**Collections.** Brands can create, share, bulk-select and delete creator lists, and add influencers in batches with live sync feedback.
+**Collections.** Brands can create, share, bulk-select and delete creator lists, and add influencers in batches with live sync feedback. A public share link lets people outside the app view a list and leave feedback.
 
 **Auth and roles.** Email OTP login, sign-up, invite links and contact us. Roles from the v2 permissions API ride on the session, gate routes and navigation, hide actions a member cannot take, and are enforced again in server actions.
+
+**Outreach, credits and settings.** Brands choose which connected account sends each channel. Template rules are validated by the same code in the form and on the server. Every credit charge goes through one confirmation, and organisation settings live on a single page.
 
 **Earlier work.** Gmail OAuth and a 161-line WhatsApp Embedded Signup module, with DTO mapping and tests, and HTTPS local development for Meta's SDK.
 

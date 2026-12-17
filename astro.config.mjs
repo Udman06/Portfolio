@@ -90,12 +90,12 @@ export default defineConfig({
       SITE_URL: envField.string({ context: 'client', access: 'public', default: 'https://udayanportfolio.vercel.app' }),
       SITE_LANGUAGE: envField.string({ context: 'client', access: 'public', default: 'en' }),
       SITE_TITLE: envField.string({ context: 'client', access: 'public', default: 'Udayan Mishra' }),
-      SITE_DESCRIPTION: envField.string({ context: 'client', access: 'public', default: 'Frontend engineer building React and Next.js products—internal tools, marketing sites, and customer workflows. Based in Delhi, working from Noida.' }),
+      SITE_DESCRIPTION: envField.string({ context: 'client', access: 'public', default: 'Udayan Mishra is a Software Engineer at Closer Venture, building React, Next.js and TypeScript products: ad rights tracking, internal consoles, high-performance marketing sites and creator-marketing workflows.' }),
       
       // Author information
       SITE_AUTHOR_NAME: envField.string({ context: 'client', access: 'public', default: 'Udayan Mishra' }),
-      SITE_AUTHOR_TITLE: envField.string({ context: 'client', access: 'public', default: 'Frontend Engineer' }),
-      SITE_AUTHOR_BIO: envField.string({ context: 'client', access: 'public', default: 'I live in Delhi and work from Noida. B.Tech in Computer Science, Manipal University Jaipur, Sep 2022 to Jul 2026.' }),
+      SITE_AUTHOR_TITLE: envField.string({ context: 'client', access: 'public', default: 'Software Engineer' }),
+      SITE_AUTHOR_BIO: envField.string({ context: 'client', access: 'public', default: 'Software Engineer at Closer Venture. B.Tech in Computer Science, Manipal University Jaipur (2022 to 2026). Based in Delhi, India.' }),
       SITE_AUTHOR_EMAIL: envField.string({ context: 'client', access: 'public', default: 'udayanmishra354@gmail.com' }),
       SITE_AUTHOR_LOCATION: envField.string({ context: 'client', access: 'public', default: '' }),
       

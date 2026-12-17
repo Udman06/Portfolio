@@ -38,6 +38,7 @@ import SEO from '../components/SEO.astro';
 import StructuredData from '../components/StructuredData.astro';
 import ForwardLink from '../components/ForwardLink.astro';
 import Testimonials from '../components/Testimonials.astro';
+import RightsClock from '../components/RightsClock.astro';
 import { getCollection } from 'astro:content';
 import { siteConfig } from '../config';
 import { personalProjects } from '../personalProjects';
@@ -75,8 +76,8 @@ const recentDecisions = allDecisions
 
 const stats = [
   { value: '6', label: 'Production codebases at Reelax' },
-  { value: '220+', label: 'Commits shipped at Reelax' },
-  { value: '30+', label: 'Merged pull requests' },
+  { value: '400+', label: 'Commits at Reelax, Jun to Nov 2026' },
+  { value: '30+', label: 'Merged pull requests at Reelax' },
   { value: '10+', label: 'Live products at Honest Digital' },
   { value: '~17k', label: 'Lines of TypeScript, Admin v3 (sole engineer)' },
   { value: '95+', label: 'Lighthouse Performance, Spotlyt Marketing' },
@@ -122,12 +123,12 @@ const offers = [
             Software engineer shipping production React and Next.js apps.
           </h1>
           <p class="hero-sub">
-            I'm a {siteConfig.author.title} at Reelax, building Reelax Brand v2: competitor reports, creator collections and role-based access for brands. Before that I delivered Reelax Admin v3 as the sole engineer and was primary frontend engineer on the Spotlyt marketing site (95+ Lighthouse).
+            I'm a {siteConfig.author.title} at Closer Venture, building Closer Ad Library: it finds where a creator's video is running as an ad and counts how many days of usage rights are left. Before that, at Reelax, I delivered Admin v3 as the sole engineer and was a major contributor to Brand v2.
           </p>
           <dl class="hero-status">
-            <div><dt>Now</dt><dd>{siteConfig.author.title} at Reelax, since Oct 2026</dd></div>
-            <div><dt>Based</dt><dd>Delhi, India · working from Noida</dd></div>
-            <div><dt>Stack</dt><dd>React, Next.js, TypeScript, TanStack, Tailwind CSS</dd></div>
+            <div><dt>Now</dt><dd>{siteConfig.author.title} at Closer Venture, since Dec 2026</dd></div>
+            <div><dt>Based</dt><dd>Delhi, India</dd></div>
+            <div><dt>Stack</dt><dd>React, Next.js, TypeScript, Tailwind CSS, Firebase</dd></div>
           </dl>
           <div class="hero-cta">
             <a href="/projects" class="btn-primary">See my work</a>
@@ -150,6 +151,16 @@ const offers = [
       </div>
     </section>
 
+    <!-- Closer Ad Library: how usage rights are counted -->
+    <section class="rights">
+      <h2>What I'm working on now</h2>
+      <p>
+        Brands license a creator's video for a set number of days, then pause and relaunch the ads. Closer Ad Library counts only the days an ad was live, so pausing an ad stops the clock.
+      </p>
+      <RightsClock />
+      <ForwardLink href="/projects/closer-ad-library" text="Read the case study" variant="muted" />
+    </section>
+
     <!-- Stats -->
     <section class="stats" aria-label="Highlights">
       {stats.map((stat) => (
@@ -164,10 +175,13 @@ const offers = [
     <section class="introduction">
       <h2>About</h2>
       <p>
-        I turn complex product requirements into fast, dependable interfaces. I joined Reelax as a Frontend Developer Intern in June 2026 and was promoted to full-time {siteConfig.author.title} four months later. In that time I took Reelax Admin v3 from an empty repository to a delivered ~17,000-line TypeScript console, rebuilt the Spotlyt marketing site, and shipped the My Creators CRM on Reelax Ads Web. Today I'm one of the main engineers on Reelax Brand v2, with 133 of its 268 commits on the development branch.
+        I turn complex product requirements into fast, dependable interfaces. In December 2026 I joined Closer Venture as a full-time {siteConfig.author.title}, where I work on Closer Ad Library across the interface, the API routes and the rights logic behind them.
       </p>
       <p>
-        Before Reelax, I spent a year at Honest Digital delivering 10+ live products across 6 client engagements on a shared component library. I hold a B.Tech in Computer Science from Manipal University Jaipur (2026), and I'm extending into the backend with Node.js, Express and MongoDB.
+        Before that I spent June to November 2026 at Reelax, starting as an intern and earning a full-time role after four months. I took Admin v3 from an empty repository to a delivered ~17,000-line TypeScript console, rebuilt the Spotlyt marketing site, and wrote 218 of the 489 commits on Reelax Brand v2.
+      </p>
+      <p>
+        My first year in the industry was at Honest Digital, delivering 10+ live products across 6 client engagements on a shared component library. I hold a B.Tech in Computer Science from Manipal University Jaipur (2026), and I'm extending into the backend with Node.js, Express and MongoDB.
       </p>
       <ForwardLink href="/journey" text="See the full journey" variant="muted" />
     </section>
@@ -319,6 +333,24 @@ const offers = [
     .hero-status dd {
       margin: 0;
       color: var(--color-text-secondary);
+    }
+
+    .rights {
+      margin-bottom: 4rem;
+    }
+
+    .rights h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .rights > p {
+      max-width: 65ch;
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+      margin-bottom: 1.5rem;
     }
 
     .stats {
